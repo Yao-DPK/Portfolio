@@ -41,7 +41,7 @@
 }
 
 /* Variables pour le thème sombre */
-html.dark {
+.dark {
   --background: var(--color-slate-900);
   --foreground: var(--color-slate-100);
   --card-background: var(--color-slate-800);

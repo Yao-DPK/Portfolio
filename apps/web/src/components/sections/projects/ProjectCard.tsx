@@ -1,153 +1,115 @@
 'use client';
 
-import { ProjectItemProps } from './types';
+import Link from 'next/link';
 import Image from 'next/image';
+import { useParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { ProjectListItem } from './types';
 
-interface ProjectCardProps {
-  project: ProjectItemProps;
-  onOpen: () => void;
-}
+const STATUS_MAP: Record<string, { label: string; color: string }> = {
+  'En production':  { label: 'PRODUCTION', color: 'text-emerald-400 border-emerald-500/40' },
+  'In production':  { label: 'PRODUCTION', color: 'text-emerald-400 border-emerald-500/40' },
+  'Terminé':        { label: 'COMPLETED',  color: 'text-blue-400 border-blue-500/40' },
+  'Completed':      { label: 'COMPLETED',  color: 'text-blue-400 border-blue-500/40' },
+};
 
-export function ProjectCard({ project, onOpen }: ProjectCardProps) {
+export function ProjectCard({ project }: { project: ProjectListItem }) {
+  const params = useParams();
+  const locale = (params?.locale as string) || 'fr';
+  const [loaded, setLoaded] = useState(false);
+
   const {
-    id,
+    slug,
     title,
-    description,
-    image,
-    links,
-    type,
-    year,
-    frontendTags = [],
-    backendTags = [],
-  } = project;
+    shortDescription,
+    heroImage,
+    stack = [],            // ✅ fallback
+    status = '',
+    type = '',
+    year = '',
+    featured = false,
+  } = project ?? {};
 
-  const [imageLoaded, setImageLoaded] = useState(false);
+  // Garde-fou : si le projet est invalide, on n'affiche rien plutôt que de crasher
+  if (!slug || !title) {
+    if (process.env.NODE_ENV === 'development') {
+      console.warn('[ProjectCard] projet invalide (slug/title manquant)', project);
+    }
+    return null;
+  }
 
-  // Tous les tags frontend + backend (pour la carte)
-  const displayTags = [...frontendTags, ...backendTags].slice(0, 4);
-  const remainingTags = [...frontendTags, ...backendTags].length - 4;
-
-  const hasSource = links?.source;
-  const hasDemo = links?.demo;
-  const hasLive = links?.live;
+  const displayStack = stack.slice(0, featured ? 6 : 4);
+  const remaining = stack.length - displayStack.length;
+  const badge = STATUS_MAP[status] ?? { label: status.toUpperCase() || '—', color: 'text-slate-400 border-slate-500/40' };
 
   return (
     <motion.div
-      className="group bg-[var(--card-background)] rounded-xl border border-[var(--card-border)] shadow-sm hover:shadow-xl hover:border-[var(--accent)]/30 transition-all duration-500 overflow-hidden cursor-pointer"
-      onClick={onOpen}
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300 }}
+      className="h-full"
     >
-      {/* Image de couverture */}
-      <div className="relative w-full aspect-video bg-[var(--card-border)]/20 overflow-hidden">
-        {image ? (
-          <>
-            {!imageLoaded && (
-              <div className="absolute inset-0 flex items-center justify-center bg-[var(--card-border)]/10">
-                <div className="w-8 h-8 border-2 border-[var(--accent)]/30 border-t-[var(--accent)] rounded-full animate-spin" />
-              </div>
-            )}
+      <Link
+        href={`/${locale}/projects/${slug}`}
+        className="group flex flex-col bg-[var(--card-background)] rounded-xl border border-[var(--card-border)] shadow-sm hover:shadow-xl hover:border-[var(--accent)]/30 transition-all duration-500 overflow-hidden h-full"
+      >
+        <div className={`relative w-full bg-[var(--card-border)]/20 overflow-hidden ${featured ? 'aspect-[21/9]' : 'aspect-video'}`}>
+          {!loaded && (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-8 h-8 border-2 border-[var(--accent)]/30 border-t-[var(--accent)] rounded-full animate-spin" />
+            </div>
+          )}
+          {heroImage ? (
             <Image
-              src={image}
+              src={heroImage}
               alt={title}
               fill
-              className={`object-cover group-hover:scale-105 transition-transform duration-500 ${
-                imageLoaded ? 'opacity-100' : 'opacity-0'
-              }`}
-              onLoad={() => setImageLoaded(true)}
+              className={`object-cover group-hover:scale-105 transition-all duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+              onLoad={() => setLoaded(true)}
             />
-          </>
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20 bg-gradient-to-br from-[var(--card-border)]/20 to-transparent">
-            📁
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20">📁</div>
+          )}
+          <span className={`absolute top-3 left-3 px-2 py-0.5 border rounded text-[10px] font-mono bg-black/40 backdrop-blur-sm ${badge.color}`}>
+            {badge.label}
+          </span>
+        </div>
+
+        <div className="flex flex-col flex-1 p-5">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] opacity-50 font-mono mb-2">
+            <span>{type}</span>
+            <span className="opacity-30">·</span>
+            <span>{year}</span>
           </div>
-        )}
-      </div>
 
-      {/* Contenu */}
-      <div className="p-5">
-        {/* Type et année */}
-        <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] opacity-50 font-mono mb-2">
-          <span>{type}</span>
-          <span className="opacity-30">·</span>
-          <span>{year}</span>
-        </div>
+          <h3 className={`font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mb-2 ${featured ? 'text-2xl' : 'text-lg'}`}>
+            {title}
+          </h3>
 
-        {/* Titre (non tronqué) */}
-        <h3 className="text-xl font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors mb-2">
-          {title}
-        </h3>
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3 mb-4 flex-1">
+            {shortDescription}
+          </p>
 
-        {/* Description (2-3 lignes) */}
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3 mb-3">
-          {description}
-        </p>
-
-        {/* Tags (frontend + backend uniquement) */}
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {displayTags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2.5 py-0.5 bg-[var(--badge-bg)] text-[var(--badge-text)] text-xs font-mono rounded-full border border-[var(--card-border)]"
-            >
-              {tag}
-            </span>
-          ))}
-          {remainingTags > 0 && (
-            <span className="px-2.5 py-0.5 text-xs text-[var(--text-secondary)] opacity-40 font-mono">
-              +{remainingTags}
-            </span>
+          {displayStack.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[var(--card-border)]/50 mb-4">
+              {displayStack.map((tech) => (
+                <span key={tech} className="px-2 py-0.5 bg-[var(--badge-bg)] text-[var(--badge-text)] text-[11px] font-mono rounded-full border border-[var(--card-border)]">
+                  {tech}
+                </span>
+              ))}
+              {remaining > 0 && (
+                <span className="px-2 py-0.5 text-[11px] text-[var(--text-secondary)] opacity-40 font-mono">
+                  +{remaining}
+                </span>
+              )}
+            </div>
           )}
-        </div>
 
-        {/* Boutons d'action */}
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--card-border)]/50">
-          {hasSource && (
-            <a
-              href={links?.source || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="px-3 py-1.5 text-xs font-medium bg-[var(--card-border)]/20 text-[var(--foreground)] rounded-lg hover:bg-[var(--card-border)]/40 transition-all duration-300 hover:scale-105 flex items-center gap-1.5"
-            >
-              💻 Code
-            </a>
-          )}
-          {hasDemo && (
-            <a
-              href={links?.demo || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="px-3 py-1.5 text-xs font-medium bg-[var(--accent)] text-white rounded-lg hover:bg-[var(--accent-hover)] transition-all duration-300 hover:scale-105 flex items-center gap-1.5 shadow-sm shadow-[var(--accent)]/20"
-            >
-              🖥️ Démo
-            </a>
-          )}
-          {hasLive && (
-            <a
-              href={links?.live || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-              className="px-3 py-1.5 text-xs font-medium bg-[var(--card-border)]/20 text-[var(--foreground)] rounded-lg hover:bg-[var(--card-border)]/40 transition-all duration-300 hover:scale-105 flex items-center gap-1.5"
-            >
-              🔗 Projet
-            </a>
-          )}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpen();
-            }}
-            className="ml-auto text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors flex items-center gap-1 hover:gap-2 duration-300"
-          >
+          <div className="text-xs font-medium text-[var(--accent)] flex items-center gap-1 group-hover:gap-2 transition-all duration-300">
             Détails →
-          </button>
+          </div>
         </div>
-      </div>
+      </Link>
     </motion.div>
   );
 }

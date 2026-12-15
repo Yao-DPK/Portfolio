@@ -13,7 +13,6 @@ export interface ProjectLinks {
   source?: string | null;
 }
 
-export type ProjectType = 'SaaS' | 'Mobile' | 'IA' | 'API' | 'Fullstack';
 
 
 export interface ProjectProps {
@@ -57,3 +56,46 @@ export const TAB_DEFS = [
 ] as const;
 
 export type TabId = typeof TAB_DEFS[number]['id'];
+
+export type ProjectType = 'SaaS' | 'AI' | 'IA' | 'Mobile' | 'API' | 'Fullstack';
+
+export interface ProjectLinks {
+  sourceBack?: string | null;
+  sourceFront?: string | null;
+  live?: string | null;
+  proprietary?: boolean;
+}
+
+export interface ProjectListItem {
+  id: string;
+  slug: string;
+  featured: boolean;
+  title: string;
+  shortDescription: string;
+  status: string;
+  type: string;
+  year: string;
+  heroImage: string;
+  stack: string[];
+  links: ProjectLinks;
+}
+
+export interface ProjectStack {
+  frontend?: string[];
+  backend?: string[];
+  database?: string[];
+  devops?: string[];
+  tests?: string[];
+  ai?: string[];
+  payments?: string[];
+  design?: string[];
+}
+
+export interface ProjectDetail {
+  problem: string;
+  built: string[];
+  result: string;
+  stack: ProjectStack;
+  screenshots: string[];
+  links: ProjectLinks;
+}

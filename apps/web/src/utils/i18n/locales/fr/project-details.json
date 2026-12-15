@@ -1,347 +1,89 @@
 {
   "obc-platform": {
-    "title": "OBC – Plateforme de gestion du centre de basket",
-    "descriptionLong": "Plateforme tout-en-un pour la gestion des inscriptions, documents, paiements et suivi des joueurs du centre de basket OBC (Côte d'Ivoire). La plateforme centralise les opérations et améliore l'efficacité quotidienne des administrateurs, entraîneurs et super admins.",
-    "image": "/images/projects/obc-cover.jpg",
+    "problem": "Le centre sportif gérait ses 200 membres sur Excel. Les inscriptions, documents et paiements étaient dispersés dans des fichiers, et l'équipe administrative passait un temps considérable à tout recouper manuellement. Aucune visibilité en temps réel, et un seul fichier perdu suffisait à rendre le dossier d'un membre incomplet.",
+    "built": [
+      "Plateforme SaaS complète : inscriptions, documents, paiements, accès multi-rôles (admin, coach, membre).",
+      "API REST sécurisée avec JWT et refresh tokens.",
+      "Gestion documentaire avec upload AWS S3 et URLs signées.",
+      "Workflow de paiement avec validation (obligations et intentions de paiement).",
+      "Tests d'intégration avec Testcontainers sur une vraie base PostgreSQL.",
+      "CI/CD avec GitHub Actions, Docker, déploiement continu."
+    ],
+    "result": "La plateforme est utilisée en production par 200 membres. L'équipe administrative a retrouvé du temps, et le parcours d'inscription est fluide de bout en bout. Les documents sont centralisés et traçables, et les paiements sont suivis en temps réel.",
+    "stack": {
+      "frontend": ["React", "Next.js", "Tailwind CSS"],
+      "backend": ["Node.js", "NestJS", "REST API"],
+      "database": ["PostgreSQL", "Drizzle ORM"],
+      "devops": ["Docker", "GitHub Actions", "AWS S3"],
+      "tests": ["Jest", "Testcontainers"]
+    },
     "screenshots": [
+      "/images/projects/obc/dashboard.png",
+      "/images/projects/obc/registration.png",
+      "/images/projects/obc/player_dashboard.png",
+      "/images/projects/obc/parent_dashboard.png"
     ],
-    "videos": [
-    ],
-    "status": "En production",
-    "visibility": "private",
-    "year": "2024",
-    "type": "Stage",
-    "links": { "live": null, "demo": null, "source": null },
-    "tabs": {
-      "objectives": [
-        "Centraliser toutes les données des joueurs et des membres",
-        "Automatiser le processus d'inscription (pré-inscription → validation → paiement)",
-        "Offrir une visibilité en temps réel aux administrateurs",
-        "Permettre une gestion différenciée des rôles (Super Admin, Admin, Superviseur, Entraîneur)",
-        "Améliorer l'expérience des parents et des joueurs"
-      ],
-      "techStack": [
-        "React 18 + TypeScript (composants fonctionnels, hooks)",
-        "Node.js + Express (API REST)",
-        "PostgreSQL + Prisma (ORM)",
-        "Zustand (gestion d'état modulaire)",
-        "Tailwind CSS + Shadcn/ui (UI)",
-        "Framer Motion (animations)",
-        "JWT + bcrypt (authentification)"
-      ],
-      "features": [
-        "Gestion des inscriptions (pré-inscription, validation, suivi des statuts)",
-        "Gestion des documents (téléchargement, validation, suivi en temps réel)",
-        "Gestion des paiements (suivi, historique, alertes en cas de retard)",
-        "Dashboard multi-rôles avec vues adaptées",
-        "Tableaux de bord dynamiques (filtres, recherche, pagination)",
-        "Système d'alertes (inscriptions >48h, documents >7j, paiements en retard)"
-      ],
-      "metrics": [
-        "200+ joueurs gérés sur la plateforme",
-        "70% de réduction du temps de validation des inscriptions",
-        "0 dossier perdu depuis la mise en production",
-        "100% des documents centralisés et traçables"
-      ]
+    "links": {
+      "sourceBack": "https://github.com/Yao-DPK/obc-app-back1",
+      "sourceFront": "https://github.com/Yao-DPK/obc-app-front1",
+      "live": null,
+      "proprietary": false
     }
   },
-
-  "feedback-ia-amiad": {
-    "title": "Plateforme de Feedback sur Prédictions IA",
-    "descriptionLong": "Plateforme complète permettant d'afficher des prédictions IA (fournies par l'équipe IA) et de collecter le retour utilisateur. Conçue pour un organisme partenaire (AMIAD), elle centralise l'évaluation des modèles et améliore leur performance en continu.",
-    "image": "/images/projects/feedback-ia-cover.jpg",
+  "id-protect-ai": {
+    "problem": "ID Protect avait deux besoins : intégrer un assistant IA temps réel dans ses applications web et mobile pour améliorer l'expérience utilisateur, et monétiser l'application iOS via des abonnements. L'assistant devait répondre en temps réel, gérer le contexte de conversation et paraître naturel pour les utilisateurs.",
+    "built": [
+      "Assistant IA temps réel sur web et mobile, avec réponses en streaming via WebSockets.",
+      "Intégration LLM (OpenAI) avec prompt engineering et mémoire conversationnelle.",
+      "Composants interactifs : l'assistant peut déclencher des actions dans l'UI (mises à jour de champs, suggestions).",
+      "Système de paiement iOS avec Stripe et RevenueCat, synchronisé via webhooks.",
+      "Pipelines CI/CD avec GitHub Actions, réduisant le temps de déploiement de 15%."
+    ],
+    "result": "L'assistant a été livré en production avec une expérience fluide et temps réel sur les deux plateformes. Le système de paiement a permis d'acquérir plus de 100 nouveaux clients et de sécuriser une nouvelle source de revenus pour l'entreprise.",
+    "stack": {
+      "frontend": ["React", "Flutter"],
+      "backend": ["Node.js", "TypeScript", "WebSockets"],
+      "database": ["MySQL"],
+      "ai": ["OpenAI API", "Prompt Engineering"],
+      "payments": ["Stripe", "RevenueCat", "Webhooks"],
+      "devops": ["GitHub Actions"]
+    },
     "screenshots": [
-
+      "/images/projects/id-protect/hero.png",
+      "/images/projects/id-protect/assistant-ia-2.png",
+      "/images/projects/id-protect/assistant-ia-3.png"
     ],
-    "videos": [
-    ],
-    "status": "En production",
-    "visibility": "private",
-    "year": "2025",
-    "type": "Projet professionnel",
-    "links": { "live": null, "demo": null, "source": null },
-    "tabs": {
-      "objectives": [
-        "Créer une plateforme ergonomique pour afficher les prédictions IA",
-        "Collecter et stocker les feedbacks utilisateurs de manière structurée",
-        "Assurer la traçabilité des évaluations pour l'équipe IA"
-      ],
-      "techStack": [
-        "Angular (modules dynamiques, UI responsive)",
-        "FastAPI modulaire + validation Pydantic",
-        "PostgreSQL optimisé pour audit",
-        "Docker multi-service",
-        "Swagger (documentation API)"
-      ],
-      "features": [
-        "Affichage des prédictions IA",
-        "Envoi et stockage des feedbacks",
-        "CRUD administrateur",
-        "Documentation Swagger",
-        "Pipeline complet : récupération → affichage → feedback → stockage"
-      ],
-      "metrics": [
-        "Lead technique d'une équipe de 5 développeurs",
-        "Standards de données définis avec l'équipe IA",
-        "Architecture modulaire et conteneurisée"
-      ]
+    "links": {
+      "live": null,
+      "proprietary": true
     }
   },
-
-  "ai-assistant-saas": {
-    "title": "Assistant IA pour Plateforme SaaS",
-    "descriptionLong": "Assistant IA intégré directement dans un produit web et mobile. Conçu pour améliorer l'expérience utilisateur, il offre des fonctionnalités de classification, reformulation et résumé en temps réel via WebSockets.",
-    "image": "/images/projects/ai-assistant-cover.jpg",
+  "amiad-feedback": {
+    "problem": "L'équipe AMIAD construisait un modèle IA mais n'avait aucun outil pour afficher ses prédictions aux utilisateurs finaux et collecter un feedback structuré. Sans cette boucle, l'amélioration du modèle était lente et basée sur des hypothèses plutôt que sur de vrais retours utilisateurs.",
+    "built": [
+      "Plateforme complète : récupération des prédictions, affichage ergonomique, soumission du feedback, stockage structuré.",
+      "API FastAPI modulaire avec validation Pydantic, documentée avec Swagger.",
+      "Schéma PostgreSQL optimisé pour la traçabilité et l'analyse d'évaluation.",
+      "Conteneurisation Docker et pipeline GitLab CI.",
+      "Collaboration directe avec l'expert IA d'AMIAD pour définir les formats d'échange (JSON, conventions)."
+    ],
+    "result": "La plateforme a été livrée comme un pipeline complet, permettant à l'équipe AMIAD de collecter et analyser le feedback utilisateur de manière structurée. Le modèle de données et le design de l'API étaient alignés avec les besoins de l'équipe IA dès le premier jour.",
+    "stack": {
+      "frontend": ["Angular"],
+      "backend": ["Python", "FastAPI", "Swagger"],
+      "database": ["PostgreSQL"],
+      "devops": ["Docker", "GitLab CI"],
+      "design": ["Figma (maquette)"]
+    },
     "screenshots": [
-
+      "/images/projects/amiad/hero.png",
+      "/images/projects/amiad/maquette-1.png",
+      "/images/projects/amiad/maquette-2.png",
+      "/images/projects/amiad/maquette-3.png"
     ],
-    "videos": [
-    ],
-    "status": "En production",
-    "visibility": "private",
-    "year": "2025",
-    "type": "Projet professionnel",
-    "links": { "live": null, "demo": null, "source": null },
-    "tabs": {
-      "objectives": [
-        "Créer un assistant IA capable d'aider l'utilisateur en temps réel",
-        "Intégrer des modèles OpenAI adaptés aux besoins (classification, reformulation, résumé)",
-        "Offrir une expérience fluide sur web et mobile"
-      ],
-      "techStack": [
-        "React + Flutter (frontend multi-plateforme)",
-        "Node.js + TypeScript (backend)",
-        "WebSockets (communication temps réel)",
-        "OpenAI API",
-        "Figma (UI/UX design)"
-      ],
-      "features": [
-        "Pipeline complet : requête → API OpenAI → transformation → affichage",
-        "Système conversationnel avec gestion de contexte",
-        "Streaming temps réel des réponses",
-        "Gestion des erreurs, timeouts et streaming partiel",
-        "UX design intégré avec Figma"
-      ],
-      "metrics": [
-        "Intégration IA prête pour un produit réel",
-        "WebSockets temps réel multi-clients",
-        "Fullstack TypeScript"
-      ]
-    }
-  },
-
-  "association-manager": {
-    "title": "Web App de Gestion d'Association",
-    "descriptionLong": "Application web complète pour la gestion d'associations : utilisateurs, projets, équipes et documents. Architecture microservices avec CI/CD, monitoring et analyse qualité.",
-    "image": "/images/projects/association-manager-cover.jpg",
-    "screenshots": [
-    ],
-    "videos": [
-    ],
-    "status": "En production",
-    "visibility": "private",
-    "year": "2025",
-    "type": "Projet personnel",
-    "links": { "live": null, "demo": null, "source": null },
-    "tabs": {
-      "objectives": [
-        "Digitaliser la gestion interne d'une association",
-        "Construire une plateforme robuste avec gestion complète des utilisateurs et projets",
-        "Mettre en place une architecture microservices scalable"
-      ],
-      "techStack": [
-        "NestJS (back-end)",
-        "Angular (front-end)",
-        "TypeScript",
-        "PostgreSQL",
-        "Docker",
-        "GitHub Actions (CI/CD)",
-        "Prometheus (monitoring)",
-        "SonarQube (analyse qualité)"
-      ],
-      "features": [
-        "Gestion des utilisateurs et rôles",
-        "Gestion des projets et équipes",
-        "Gestion des documents",
-        "Permissions et contrôles d'accès",
-        "Monitoring Prometheus",
-        "Analyse qualité automatisée avec SonarQube"
-      ],
-      "metrics": [
-        "Transformation monolithique → microservices",
-        "Pipeline CI/CD complet",
-        "Architecture production-ready"
-      ]
-    }
-  },
-
-  "ecg-arrhythmia-classification": {
-    "title": "Classification d'Arythmies Cardiaques (ECG)",
-    "descriptionLong": "Pipeline complet de prétraitement de signaux ECG et classification par Réseau de Neurones Récurrent (RNN) pour détecter différents types d'arythmies.",
-    "image": "/images/projects/ecg-classification-cover.jpg",
-    "screenshots": [
-
-    ],
-    "videos": [
-    ],
-    "status": "Archivé",
-    "visibility": "private",
-    "year": "2024",
-    "type": "Projet académique",
-    "links": { "live": null, "demo": null, "source": null },
-    "tabs": {
-      "objectives": [
-        "Classifier plusieurs types d'arythmies à partir de signaux ECG bruités",
-        "Construire un pipeline ML complet avec preprocessing et RNN",
-        "Gérer la variabilité forte du signal et le dataset déséquilibré"
-      ],
-      "techStack": [
-        "Python",
-        "TensorFlow",
-        "Scikit-Learn",
-        "NumPy",
-        "Matplotlib"
-      ],
-      "features": [
-        "Prétraitement complet (filtrage, normalisation, segmentation)",
-        "Entraînement RNN",
-        "Optimisation des hyperparamètres avec RandomizedSearchCV",
-        "Évaluation multi-métriques (précision, recall, F1)",
-        "Visualisations avancées (courbes, matrices de confusion)"
-      ],
-      "metrics": [
-        "Pipeline ML complet",
-        "Code propre, modulaire et reproductible",
-        "Projet IA orienté santé"
-      ]
-    }
-  },
-
-  "music-streaming-app": {
-    "title": "Application de Streaming de Musique",
-    "descriptionLong": "Application de streaming musical permettant la synchronisation de pistes audios entre plusieurs appareils. Plateforme fullstack avec gestion d'upload, playlists et authentification.",
-    "image": "/images/projects/music-streaming-cover.jpg",
-    "screenshots": [
-
-    ],
-    "videos": [
-    ],
-    "status": "En développement",
-    "visibility": "private",
-    "year": "2025",
-    "type": "Projet personnel",
-    "links": { "live": null, "demo": null, "source": null },
-    "tabs": {
-      "objectives": [
-        "Créer une application simple de streaming synchronisé",
-        "Gérer les pistes, playlists et utilisateurs",
-        "Permettre la synchronisation multi-appareils"
-      ],
-      "techStack": [
-        "Spring Boot (back-end Java)",
-        "Angular (front-end)",
-        "PostgreSQL",
-        "Docker",
-        "Keycloak (authentification)"
-      ],
-      "features": [
-        "Upload et streaming de pistes audio",
-        "Gestion des playlists",
-        "Gestion des utilisateurs",
-        "Synchronisation multi-appareils",
-        "API REST sécurisée"
-      ],
-      "metrics": [
-        "Gestion I/O optimisée",
-        "Streaming files",
-        "Fullstack Java + Angular"
-      ]
-    }
-  },
-
-  "multiplayer-game": {
-    "title": "Jeu Multijoueur Temps Réel",
-    "descriptionLong": "Système client/serveur complet permettant à plusieurs joueurs de participer à un jeu multijoueur en temps réel avec synchronisation et optimisation réseau.",
-    "image": "/images/projects/multiplayer-game-cover.jpg",
-    "screenshots": [
-
-    ],
-    
-    "videos": [
-    ],
-    "status": "Archivé",
-    "visibility": "private",
-    "year": "2024",
-    "type": "Projet personnel",
-    "links": { "live": null, "demo": null, "source": null },
-    
-    "tabs": {
-      "objectives": [
-        "Créer un jeu multijoueur avec synchronisation temps réel fiable",
-        "Architecturer un système client/serveur",
-        "Optimiser la latence et la sécurité des mouvements"
-      ],
-      "techStack": [
-        "Python",
-        "Sockets TCP",
-        "Pygame",
-        "Threading",
-        "Zlib (compression)",
-        "Pickle (sérialisation)"
-      ],
-      "features": [
-        "Connexion multi-joueurs simultanés",
-        "Leaderboard",
-        "Collisions",
-        "État global synchronisé",
-        "Validation hybride client/serveur",
-        "Interface Pygame"
-      ],
-      "metrics": [
-        "Compression réseau pour réduire la latence",
-        "Threading avancé pour la gestion des connexions",
-        "Projet 100% fonctionnel et extensible"
-      ]
-    }
-  },
-
-  "ios-payment-system": {
-    "title": "Système de Paiement iOS (Stripe + RevenueCat)",
-    "descriptionLong": "Solution complète de gestion d'abonnements iOS avec synchronisation en temps réel via Stripe et RevenueCat. Impact concret : plus de 100 nouveaux clients après déploiement.",
-    "image": "/images/projects/ios-payment-cover.jpg",
-    "screenshots": [
-
-    ],
-    "status": "En production",
-    "visibility": "private",
-    "year": "2025",
-    "type": "Projet professionnel",
-    "links": { "live": null, "demo": null, "source": null },
-    "tabs": {
-      "objectives": [
-        "Synchroniser automatiquement les abonnements iOS",
-        "Créer une solution stable, scalable et cohérente",
-        "Assurer la fiabilité en temps réel"
-      ],
-      "techStack": [
-        "Node.js",
-        "MySQL",
-        "Stripe",
-        "RevenueCat",
-        "Webhooks",
-        "React"
-      ],
-      "features": [
-        "Création et validation des abonnements",
-        "Synchronisation en temps réel via webhooks",
-        "Cohérence des données",
-        "Dashboard de suivi"
-      ],
-      "metrics": [
-        "100+ clients supplémentaires après intégration",
-        "Synchronisation parfaite entre iOS, Stripe et base de données",
-        "Backend business-critical"
-      ]
+    "links": {
+      "live": null,
+      "proprietary": true
     }
   }
 }
