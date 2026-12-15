@@ -21,12 +21,13 @@ function ensureInit(locale: Locale) {
       resources,
       interpolation: { escapeValue: false },
       react: { useSuspense: false },
-      initImmediate: false,
     });
     initialized = true;
   }
   return i18nInstance;
 }
+
+
 
 export default function I18nProvider({
   children,
