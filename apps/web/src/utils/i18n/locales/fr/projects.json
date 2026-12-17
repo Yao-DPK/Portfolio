@@ -59,7 +59,10 @@
   "sections": {
     "problem": "Le problème",
     "built": "Ce que j'ai construit",
+    "architecture": "Architecture",
     "stack": "Stack",
+    "decisions": "Décisions techniques",
+    "learnings": "Ce que je referais",
     "result": "Résultat",
     "gallery": "Galerie",
     "stackLabels": {

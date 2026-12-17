@@ -5,7 +5,7 @@
     {
       "title": "Développeur Fullstack - Freelance",
       "company": "OBC",
-      "period": "Mars 2026 – Sept. 2026",
+      "period": "Mars 2026 – Nov. 2026",
       "description": "Plateforme SaaS de gestion pour un centre sportif de 200+ membres.",
       "achievements": [
         "Création d'une plateforme SaaS permettant à un centre sportif de gérer ses 200 membres, avec API REST sécurisées (JWT + refresh tokens) et gestion multi-rôles.",
@@ -13,7 +13,7 @@
         "Mise en place d'un environnement conteneurisé et d'un déploiement automatisé (Docker, CI/CD via GitHub Actions) pour le front React et l'API NestJS sur Hostinger.",
         "Utilisation quotidienne d'assistants IA (Claude, OpenAI) pour accélérer le développement, la revue de code et les tests."
       ],
-      "tags": ["TypeScript", "React", "Node.js", "NestJS", "PostgreSQL", "Docker", "AWS S3", "GitHub Actions", "RabbitMQ"]
+      "tags": ["TypeScript", "React", "Node.js", "NestJS", "PostgreSQL", "Docker", "AWS S3", "GitHub Actions"]
     },
     {
       "title": "Développeur Fullstack - Freelance",
@@ -36,7 +36,7 @@
         "Développement de fonctionnalités SaaS en Node.js / React, incluant authentification, interfaces utilisateur, workflows et API internes.",
         "Conception et intégration d'un assistant IA temps réel basé sur OpenAI avec WebSockets bidirectionnels.",
         "Mise en place d'un pipeline CI/CD (GitHub Actions), réduisant le temps de déploiement de ~15%.",
-        "Intégration d'un parcours de paiement iOS via Stripe + RevenueCat, permettant l'acquisition de +100 nouveaux clients."
+        "Intégration d'un parcours de paiement iOS via Stripe + RevenueCat, contribuant à l'acquisition de +100 nouveaux clients."
       ],
       "tags": ["Node.js", "React", "TypeScript", "WebSockets", "OpenAI", "Stripe"]
     },

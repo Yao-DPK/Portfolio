@@ -1,5 +1,7 @@
 {
   "obc-platform": {
+    "role": "Solo developer · Backend + Frontend",
+    "timeline": "6 weeks · 2025",
     "problem": "The sports center managed its 200 members on Excel. Registrations, documents and payments were scattered across files, and the administrative team spent a significant amount of time cross-checking everything manually. There was no real-time visibility, and a single lost file meant a member's record could be incomplete.",
     "built": [
       "Full SaaS platform: registrations, documents, payments, multi-role access (admin, coach, member).",
@@ -9,6 +11,12 @@
       "Integration tests with Testcontainers on a real PostgreSQL database.",
       "CI/CD with GitHub Actions, Docker, continuous deployment."
     ],
+    "metrics": [
+      { "value": "200", "label": "active members" },
+      { "value": "4", "label": "user roles" },
+      { "value": "100%", "label": "traceable" },
+      { "value": "0", "label": "Excel files" }
+    ],
     "result": "The platform is used in production by 200 members. The administrative team has reclaimed time, and the registration flow is smooth from start to finish. Documents are now centralized and traceable, and payments are tracked in real time.",
     "stack": {
       "frontend": ["React", "Next.js", "Tailwind CSS"],
@@ -17,11 +25,38 @@
       "devops": ["Docker", "GitHub Actions", "AWS S3"],
       "tests": ["Jest", "Testcontainers"]
     },
+    "decisions": [
+      {
+        "choice": "NestJS",
+        "reason": "Structure and dependency injection out of the box — no homegrown glue to maintain, clear modules (auth, documents, payments)."
+      },
+      {
+        "choice": "Drizzle",
+        "reason": "SQL-first, lighter than Prisma, strict types end to end — I can see exactly which query I'm generating."
+      },
+      {
+        "choice": "Testcontainers",
+        "reason": "A real PostgreSQL database in integration tests — no mocks lying about query behavior."
+      },
+      {
+        "choice": "AWS S3",
+        "reason": "Signed URLs for documents — no sensitive files sitting in plain text on the server, controlled and temporary access."
+      },
+      {
+        "choice": "JWT + refresh",
+        "reason": "Short-lived access token + long-lived refresh token — security without user friction, and multi-role validated server-side."
+      }
+    ],
+    "learnings": [
+      "If I had to do it again: centralize document management from the first sprint instead of late in the project.",
+      "The payment workflow should be isolated in a dedicated service — for now it lives inside the main NestJS module.",
+      "I would have added E2E tests (Playwright) on the registration flow from day one, not just API integration tests."
+    ],
     "screenshots": [
       "/images/projects/obc/dashboard.png",
       "/images/projects/obc/registration.png",
-      "/images/projects/obc/player_dashboard.png",
-      "/images/projects/obc/parent_dashboard.png"
+      "/images/projects/obc/parent_dashboard.png",
+      "/images/projects/obc/player_dashboard.png"
     ],
     "links": {
       "sourceBack": "https://github.com/Yao-DPK/obc-app-back1",
@@ -31,6 +66,8 @@
     }
   },
   "id-protect-ai": {
+    "role": "Fullstack developer · AI + payments",
+    "timeline": "2025",
     "problem": "ID Protect needed two things: integrate a real-time AI assistant into their web and mobile apps to improve user experience, and monetize the iOS application through subscriptions. The assistant had to respond in real time, manage conversation context, and feel natural to users.",
     "built": [
       "Real-time AI assistant on web and mobile, with streaming responses over WebSockets.",
@@ -38,6 +75,10 @@
       "Interactive components: the assistant can trigger actions in the UI (field updates, suggestions).",
       "iOS payment system with Stripe and RevenueCat, synchronized via webhooks.",
       "CI/CD pipelines with GitHub Actions, reducing deployment time by 15%."
+    ],
+    "metrics": [
+      { "value": "100+", "label": "paying clients" },
+      { "value": "2", "label": "platforms (web + mobile)" }
     ],
     "result": "The assistant was delivered to production with a smooth, real-time experience on both platforms. The payment system acquired over 100 new clients and secured a new revenue stream for the company.",
     "stack": {
@@ -59,6 +100,8 @@
     }
   },
   "amiad-feedback": {
+    "role": "Fullstack developer",
+    "timeline": "2025",
     "problem": "The AMIAD team was building an AI model but had no tool to display its predictions to end users and collect structured feedback. Without this loop, improving the model was slow and based on assumptions rather than real user input.",
     "built": [
       "Complete platform: retrieval of predictions, ergonomic display, feedback submission, structured storage.",

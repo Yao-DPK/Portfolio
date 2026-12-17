@@ -1,5 +1,7 @@
 {
   "obc-platform": {
+    "role": "Développeur solo · Backend + Frontend",
+    "timeline": "6 semaines · 2025",
     "problem": "Le centre sportif gérait ses 200 membres sur Excel. Les inscriptions, documents et paiements étaient dispersés dans des fichiers, et l'équipe administrative passait un temps considérable à tout recouper manuellement. Aucune visibilité en temps réel, et un seul fichier perdu suffisait à rendre le dossier d'un membre incomplet.",
     "built": [
       "Plateforme SaaS complète : inscriptions, documents, paiements, accès multi-rôles (admin, coach, membre).",
@@ -9,6 +11,12 @@
       "Tests d'intégration avec Testcontainers sur une vraie base PostgreSQL.",
       "CI/CD avec GitHub Actions, Docker, déploiement continu."
     ],
+    "metrics": [
+      { "value": "200", "label": "membres actifs" },
+      { "value": "4", "label": "rôles utilisateurs" },
+      { "value": "100%", "label": "traçable" },
+      { "value": "0", "label": "fichier Excel" }
+    ],
     "result": "La plateforme est utilisée en production par 200 membres. L'équipe administrative a retrouvé du temps, et le parcours d'inscription est fluide de bout en bout. Les documents sont centralisés et traçables, et les paiements sont suivis en temps réel.",
     "stack": {
       "frontend": ["React", "Next.js", "Tailwind CSS"],
@@ -17,11 +25,38 @@
       "devops": ["Docker", "GitHub Actions", "AWS S3"],
       "tests": ["Jest", "Testcontainers"]
     },
+    "decisions": [
+      {
+        "choice": "NestJS",
+        "reason": "Structure et injection de dépendances out of the box — pas de glue maison à maintenir, modules clairs (auth, documents, paiements)."
+      },
+      {
+        "choice": "Drizzle",
+        "reason": "SQL-first, plus léger que Prisma, types stricts bout en bout — je vois exactement la requête que je génère."
+      },
+      {
+        "choice": "Testcontainers",
+        "reason": "Une vraie base PostgreSQL dans les tests d'intégration — pas de mocks qui mentent sur le comportement des requêtes."
+      },
+      {
+        "choice": "AWS S3",
+        "reason": "URLs signées pour les documents — pas de fichiers sensibles en clair sur le serveur, accès contrôlé et temporaire."
+      },
+      {
+        "choice": "JWT + refresh",
+        "reason": "Access token court + refresh token long — sécurité sans friction utilisateur, et multi-rôles validé côté API."
+      }
+    ],
+    "learnings": [
+      "Si c'était à refaire : centraliser la gestion documentaire dès le premier sprint plutôt qu'en fin de projet.",
+      "Le workflow de paiement mériterait d'être isolé dans un service dédié — pour l'instant il vit dans le module NestJS principal.",
+      "J'aurais ajouté des tests E2E (Playwright) sur le parcours d'inscription dès le début, pas seulement des tests d'intégration API."
+    ],
     "screenshots": [
       "/images/projects/obc/dashboard.png",
       "/images/projects/obc/registration.png",
-      "/images/projects/obc/player_dashboard.png",
-      "/images/projects/obc/parent_dashboard.png"
+      "/images/projects/obc/parent_dashboard.png",
+      "/images/projects/obc/player_dashboard.png"
     ],
     "links": {
       "sourceBack": "https://github.com/Yao-DPK/obc-app-back1",
@@ -31,6 +66,8 @@
     }
   },
   "id-protect-ai": {
+    "role": "Développeur Fullstack · IA + paiements",
+    "timeline": "2025",
     "problem": "ID Protect avait deux besoins : intégrer un assistant IA temps réel dans ses applications web et mobile pour améliorer l'expérience utilisateur, et monétiser l'application iOS via des abonnements. L'assistant devait répondre en temps réel, gérer le contexte de conversation et paraître naturel pour les utilisateurs.",
     "built": [
       "Assistant IA temps réel sur web et mobile, avec réponses en streaming via WebSockets.",
@@ -38,6 +75,10 @@
       "Composants interactifs : l'assistant peut déclencher des actions dans l'UI (mises à jour de champs, suggestions).",
       "Système de paiement iOS avec Stripe et RevenueCat, synchronisé via webhooks.",
       "Pipelines CI/CD avec GitHub Actions, réduisant le temps de déploiement de 15%."
+    ],
+    "metrics": [
+      { "value": "100+", "label": "clients payants" },
+      { "value": "2", "label": "plateformes (web + mobile)" }
     ],
     "result": "L'assistant a été livré en production avec une expérience fluide et temps réel sur les deux plateformes. Le système de paiement a permis d'acquérir plus de 100 nouveaux clients et de sécuriser une nouvelle source de revenus pour l'entreprise.",
     "stack": {
@@ -59,6 +100,8 @@
     }
   },
   "amiad-feedback": {
+    "role": "Développeur Fullstack",
+    "timeline": "2025",
     "problem": "L'équipe AMIAD construisait un modèle IA mais n'avait aucun outil pour afficher ses prédictions aux utilisateurs finaux et collecter un feedback structuré. Sans cette boucle, l'amélioration du modèle était lente et basée sur des hypothèses plutôt que sur de vrais retours utilisateurs.",
     "built": [
       "Plateforme complète : récupération des prédictions, affichage ergonomique, soumission du feedback, stockage structuré.",

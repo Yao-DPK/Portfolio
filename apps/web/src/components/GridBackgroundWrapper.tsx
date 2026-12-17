@@ -17,7 +17,7 @@ const GridBackgroundWrapper = memo(() => {
         trailLength={30}
         speed={1.2}
         enablePulses={false}   // active/désactive les pulses
-        enableDots={false}     // active/désactive les points voyageurs
+        enableDots={true}     // active/désactive les points voyageurs
       />
     </div>
   );
