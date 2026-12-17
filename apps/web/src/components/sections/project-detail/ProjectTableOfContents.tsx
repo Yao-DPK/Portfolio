@@ -2,16 +2,15 @@
 
 import { useTranslation } from 'react-i18next';
 
-const SECTIONS = ['problem', 'built', 'architecture', 'stack', 'decisions', 'result', 'gallery'] as const;
-
-export function ProjectTableOfContents() {
+export function ProjectTableOfContents({ sections }: { sections: string[] }) {
   const { t } = useTranslation('projects');
+  if (!sections.length) return null;
 
   return (
     <aside className="hidden lg:block">
       <nav className="sticky top-24">
         <ul className="space-y-1 border-l border-[var(--card-border)]">
-          {SECTIONS.map((key) => (
+          {sections.map((key) => (
             <li key={key}>
               <a
                 href={`#${key}`}

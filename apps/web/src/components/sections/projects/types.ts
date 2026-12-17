@@ -98,4 +98,30 @@ export interface ProjectDetail {
   stack: ProjectStack;
   screenshots: string[];
   links: ProjectLinks;
+  role?: string;
+  timeline?: string;
+  metrics?: { value: string; label: string }[];
+  decisions?: { choice: string; reason: string }[];
+  learnings?: string[];
+  architecture?: ArchitectureConfig;
+}
+
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  tech: string;
+  tier: number;
+  dashed?: boolean;
+  span?: boolean;
+}
+
+export interface ArchitectureEdge {
+  from: string;
+  to: string;
+  label?: string;
+}
+
+export interface ArchitectureConfig {
+  nodes: ArchitectureNode[];
+  edges: ArchitectureEdge[];
 }

@@ -43,6 +43,14 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
   const idx = items.findIndex((p) => p.slug === slug);
   const prev = idx > 0 ? items[idx - 1] : null;
   const next = idx < items.length - 1 ? items[idx + 1] : null;
+  const sections: string[] = [];
+    if (d.problem) sections.push('problem');
+    if (d.built?.length) sections.push('built');
+    if (d.architecture?.nodes?.length) sections.push('architecture');
+    if (d.stack && Object.keys(d.stack).length) sections.push('stack');
+    if (d.decisions?.length) sections.push('decisions');
+    if (d.result) sections.push('result');
+    if (d.screenshots?.length) sections.push('gallery');
 
   return (
     <div className="relative z-10 min-h-screen pt-24 pb-16">
@@ -60,12 +68,12 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
         <ProjectMetrics metrics={d.metrics || []} />
 
         <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-12">
-          <ProjectTableOfContents />
+        <ProjectTableOfContents sections={sections} />
 
           <div className="min-w-0">
             <ProjectSection id="problem" title={tList('sections.problem')} content={d.problem} />
             <ProjectSection id="built" title={tList('sections.built')} items={d.built} />
-            {slug === 'obc-platform' && <ProjectArchitecture />}
+            {d.architecture && <ProjectArchitecture config={d.architecture} />}
             <ProjectStack id="stack" stack={d.stack} title={tList('sections.stack')} />
             <ProjectDecisions
               decisions={d.decisions || []}

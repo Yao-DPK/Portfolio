@@ -8,7 +8,9 @@ export function ProjectSection({
   content?: string;
   items?: string[];
 }) {
+  if (!content && !items?.length) return null;
   return (
+    
     <section id={id} className="mb-12 scroll-mt-24">
       <h2 className="text-xl font-bold text-(--foreground) font-mono mb-4 flex items-center gap-2">
         <div />

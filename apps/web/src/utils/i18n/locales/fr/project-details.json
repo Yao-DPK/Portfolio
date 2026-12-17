@@ -52,6 +52,22 @@
       "Le workflow de paiement mériterait d'être isolé dans un service dédié — pour l'instant il vit dans le module NestJS principal.",
       "J'aurais ajouté des tests E2E (Playwright) sur le parcours d'inscription dès le début, pas seulement des tests d'intégration API."
     ],
+    "architecture": {
+      "nodes": [
+        { "id": "client",   "label": "CLIENT",   "tech": "React · Next.js · Tailwind",         "tier": 0 },
+        { "id": "api",      "label": "API",      "tech": "NestJS · REST · JWT",                "tier": 1 },
+        { "id": "db",       "label": "DATABASE", "tech": "PostgreSQL · Drizzle",               "tier": 2 },
+        { "id": "storage",  "label": "STORAGE",  "tech": "AWS S3 · URLs signées",              "tier": 2 },
+        { "id": "payments", "label": "WORKFLOW", "tech": "Paiements · Obligations",            "tier": 2 },
+        { "id": "cicd",     "label": "CI / CD",  "tech": "Docker · GitHub Actions · Jest · Testcontainers", "tier": 3, "dashed": true, "span": true }
+      ],
+      "edges": [
+        { "from": "client", "to": "api",      "label": "HTTPS · JWT" },
+        { "from": "api",    "to": "db" },
+        { "from": "api",    "to": "storage" },
+        { "from": "api",    "to": "payments" }
+      ]
+    },
     "screenshots": [
       "/images/projects/obc/dashboard.png",
       "/images/projects/obc/registration.png",
