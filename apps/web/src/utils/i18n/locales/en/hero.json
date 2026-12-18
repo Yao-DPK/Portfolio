@@ -1,11 +1,16 @@
 {
-  "badge": "Open to opportunities",
-  "title": "Yao Konan.",
-  "subtitle": "Software Engineer · Rennes · Remote",
+  "title": "Yao Konan",
+  "subtitle": "Fullstack Engineer · Rennes / Remote",
   "description": "I design reactive web applications and robust backend architectures, turning complex needs into simple, efficient, and maintainable solutions. Currently seeking my next opportunity as a software engineer.",
+  "metrics": {
+    "members": { "value": 200, "suffix": "", "label": "active members" },
+    "clients": { "value": 100, "suffix": "+", "label": "paying clients" },
+    "projects": { "value": 3, "suffix": "", "label": "AI projects" }
+  },
   "cta": {
-    "projects": "View my Projects",
-    "contact": "Contact Me",
-    "resume": "Download my Resume"
-  }
+    "projects": "See my work",
+    "contact": "Get in touch",
+    "resume": "Résumé"
+  },
+  "badge": "Open to opportunities"
 }

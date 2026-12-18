@@ -6,6 +6,8 @@ import { ThemeProvider } from '@/components/ThemeProvider';
 import GridBackgroundWrapper from '@/components/GridBackgroundWrapper';
 import LanguageToggle from '@/components/LanguageToggle';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { CommandPalette } from '@/components/CommandPallete';
+import { CustomCursor } from '@/components/CustomCursor';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -22,9 +24,9 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <body className={inter.className}>
-        {/* ✅ Un seul background, fixé en arrière-plan */}
-
         <GridBackgroundWrapper />
+        <CommandPalette />
+        <CustomCursor />
         <ThemeProvider>
           {/* Navigation */}
                   <nav className="relative z-50 sticky top-0 left-0 right-0 bg-[var(--card-background)]/80 backdrop-blur-sm border-b border-[var(--card-border)] transition-colors duration-300">

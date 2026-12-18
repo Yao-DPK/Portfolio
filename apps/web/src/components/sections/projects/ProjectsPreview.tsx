@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ProjectListItem } from './types';
 import { ProjectCard } from './ProjectCard';
+import { ViewTransition } from 'react';
 
 export default function ProjectsPreview() {
   const { t } = useTranslation('projects');
@@ -38,20 +39,22 @@ export default function ProjectsPreview() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: index * 0.05 }}
-            className={project.featured ? 'md:col-span-2' : ''}
-          >
-            <ProjectCard project={project} />
-          </motion.div>
-        ))}
-      </div>
+       <ViewTransition>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {projects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: index * 0.05 }}
+              className={project.featured ? 'md:col-span-2' : ''}
+            >
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
+        </div>
+      </ViewTransition>
 
       <div className="mt-10 pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)] font-mono opacity-40">
         <span>

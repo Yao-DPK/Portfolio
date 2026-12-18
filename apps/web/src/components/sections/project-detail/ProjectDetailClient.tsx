@@ -14,6 +14,7 @@ import { ProjectTableOfContents } from './ProjectTableOfContents';
 import { ProjectMetrics } from './ProjectMetrics';
 import { ProjectArchitecture } from './ProjectArchitecture';
 import { ProjectDecisions } from './ProjectDecisions';
+import { ViewTransition } from 'react';
 
 export function ProjectDetailClient({ slug }: { slug: string }) {
   const params = useParams();
@@ -62,7 +63,9 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
           ← {tList('back_to_list')}
         </Link>
 
-        <ProjectHero project={project} role={d.role} timeline={d.timeline} />
+         <ViewTransition name={`project-${slug}`}>
+          <ProjectHero project={project} role={d.role} timeline={d.timeline} />
+        </ViewTransition>
         <ProjectLinks links={d.links} t={tList} />
 
         <ProjectMetrics metrics={d.metrics || []} />

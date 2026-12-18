@@ -2,11 +2,12 @@
 'use client';
 
 import { useTranslation } from 'react-i18next';
+import { Reveal } from '@/components/Reveal';
 
 export default function ContactPreview() {
   const { t } = useTranslation('contact');
 
-  // ✅ Icônes SVG
+  // Icons inchangés
   const EmailIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="4" width="20" height="16" rx="2" ry="2" />
@@ -27,122 +28,104 @@ export default function ContactPreview() {
   );
 
   const contactItems = [
-    {
-      icon: <EmailIcon />,
-      label: 'email',
-      value: 'yao.konan2709@email.com',
-      href: t('info.email.href'),
-      action: t('info.email.action'),
-    },
-    {
-      icon: <GitHubIcon />,
-      label: 'github',
-      value: 'github.com/yaokonan',
-      href: t('info.github.href'),
-      action: t('info.github.action'),
-    },
-    {
-      icon: <LinkedInIcon />,
-      label: 'linkedin',
-      value: 'linkedin.com/in/yaokonan',
-      href: t('info.linkedin.href'),
-      action: t('info.linkedin.action'),
-    },
+    { icon: <EmailIcon />, label: 'email', href: t('info.email.href') },
+    { icon: <GitHubIcon />, label: 'github', href: t('info.github.href') },
+    { icon: <LinkedInIcon />, label: 'linkedin', href: t('info.linkedin.href') },
   ];
 
   return (
     <section className="max-w-4xl mx-auto px-6 py-16" id="contact">
       {/* En-tête */}
-      <div className="mb-10">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="h-8 w-1 bg-[var(--accent)] rounded-full" />
-          <h2 className="text-3xl font-bold text-[var(--foreground)] font-mono">
-            {t('title')}
-          </h2>
+      <Reveal>
+        <div className="mb-10">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="h-8 w-1 bg-[var(--accent)] rounded-full" />
+            <h2 className="text-3xl font-bold text-[var(--foreground)] font-mono">
+              {t('title')}
+            </h2>
+          </div>
+          <p className="text-sm text-[var(--text-secondary)] font-mono opacity-60 pl-4">
+            {t('description')}
+          </p>
         </div>
-        <p className="text-sm text-[var(--text-secondary)] font-mono opacity-60 pl-4">
-          {t('description')}
-        </p>
-      </div>
+      </Reveal>
 
       {/* Carte de visite */}
-      <div className="relative bg-[var(--card-background)] border border-[var(--card-border)] rounded-2xl shadow-lg shadow-[var(--card-border)]/10 transition-colors duration-300 overflow-hidden">
-        {/* Effet de fond subtil */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/5 via-transparent to-transparent dark:from-[var(--accent)]/10 dark:via-transparent pointer-events-none" />
+      <Reveal delay={0.1}>
+        <div className="relative bg-[var(--card-background)] border border-[var(--card-border)] rounded-2xl shadow-lg shadow-[var(--card-border)]/10 transition-colors duration-300 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/5 via-transparent to-transparent dark:from-[var(--accent)]/10 dark:via-transparent pointer-events-none" />
 
-        <div className="relative z-10 px-8 md:px-10 py-8 md:py-10">
-          {/* En-tête */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-            <div>
-              <div className="flex items-center gap-3 mb-1">
-                <span className="text-[var(--accent)] opacity-40 text-xl">✦</span>
-                <span className="text-2xl font-bold text-[var(--foreground)] font-mono">Yao Konan.</span>
-                <span className="text-[var(--accent)] opacity-40 text-xl">✦</span>
+          <div className="relative z-10 px-8 md:px-10 py-8 md:py-10">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+              <div>
+                <div className="flex items-center gap-3 mb-1">
+                  <span className="text-[var(--accent)] opacity-40 text-xl">✦</span>
+                  <span className="text-2xl font-bold text-[var(--foreground)] font-mono">Yao Konan.</span>
+                  <span className="text-[var(--accent)] opacity-40 text-xl">✦</span>
+                </div>
+                <p className="text-sm text-[var(--text-secondary)] font-mono">
+                  {t('subtitle')}
+                </p>
               </div>
-              <p className="text-sm text-[var(--text-secondary)] font-mono">
-                {t('subtitle')}
-              </p>
-            </div>
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-mono rounded-full border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 text-xs font-mono rounded-full border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                {t('info.availability')}
               </span>
-              {t('info.availability')}
-            </span>
-          </div>
+            </div>
 
-          {/* 3 liens en cartes */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-            {contactItems.map((item, index) => (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+              {contactItems.map((item, index) => (
+                <a
+                  key={index}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col items-center p-4 bg-[var(--card-border)]/10 rounded-xl border border-[var(--card-border)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 transition-all duration-300 text-center"
+                >
+                  <div className="text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-colors duration-300 mb-2">
+                    {item.icon}
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)] font-mono opacity-60">
+                    {t(`info.${item.label}.title`)}
+                  </p>
+                  <p className="text-sm text-[var(--foreground)] font-mono truncate max-w-full group-hover:text-[var(--accent)] transition-colors">
+                    {t(`info.${item.label}.value`)}
+                  </p>
+                  <span className="mt-2 text-xs font-medium text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {t(`info.${item.label}.action`)} →
+                  </span>
+                </a>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-[var(--card-border)]/50">
               <a
-                key={index}
-                href={item.href}
+                href={t(`info.email.href`)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105 shadow-lg shadow-[var(--accent)]/25"
+              >
+                💬 {t('info.contactAction')}
+              </a>
+              <a
+                href="/docs/CV_fr.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center p-4 bg-[var(--card-border)]/10 rounded-xl border border-[var(--card-border)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 transition-all duration-300 text-center"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--card-border)]/30 hover:bg-[var(--card-border)]/60 text-[var(--foreground)] text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105"
               >
-                <div className="text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-colors duration-300 mb-2">
-                  {item.icon}
-                </div>
-                <p className="text-xs text-[var(--text-secondary)] font-mono opacity-60">
-                  {t(`info.${item.label}.title`)}
-                </p>
-                <p className="text-sm text-[var(--foreground)] font-mono truncate max-w-full group-hover:text-[var(--accent)] transition-colors">
-                  {t(`info.${item.label}.value`)}
-                </p>
-                <span className="mt-2 text-xs font-medium text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  {t(`info.${item.label}.action`)} →
-                </span>
+                📄 {t('info.cvAction')}
               </a>
-            ))}
-          </div>
-
-          {/* Boutons d'action */}
-          <div className="flex flex-wrap gap-3 pt-4 border-t border-[var(--card-border)]/50">
-            <a
-              href={t(`info.email.href`)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105 shadow-lg shadow-[var(--accent)]/25"
-            >
-              💬 {t('info.contactAction')}
-            </a>
-            <a
-              href="/docs/CV_fr.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--card-border)]/30 hover:bg-[var(--card-border)]/60 text-[var(--foreground)] text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105"
-            >
-              📄 {t('info.cvAction')}
-            </a>
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--card-border)]/30 hover:bg-[var(--card-border)]/60 text-[var(--foreground)] text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105"
-            >
-              💼 {t('info.projectsAction')}
-            </a>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--card-border)]/30 hover:bg-[var(--card-border)]/60 text-[var(--foreground)] text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105"
+              >
+                💼 {t('info.projectsAction')}
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

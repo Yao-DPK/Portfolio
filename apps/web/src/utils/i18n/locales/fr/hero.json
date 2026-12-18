@@ -1,11 +1,16 @@
 {
-  "badge": "Ouvert aux opportunités",
-  "title": "Yao Konan.",
-  "subtitle": "Ingénieur Logiciel · Rennes · Remote",
+  "title": "Yao Konan",
+  "subtitle": "Fullstack Engineer · Abidjan / Remote",
   "description": "Je conçois des applications web réactives et des architectures backend robustes, en transformant des besoins complexes en solutions simples, efficaces et maintenables. Actuellement à la recherche de ma prochaine opportunité en tant qu'ingénieur logiciel.",
+  "metrics": {
+    "members": { "value": 200, "suffix": "", "label": "membres actifs" },
+    "clients": { "value": 100, "suffix": "+", "label": "clients payants" },
+    "projects": { "value": 3, "suffix": "", "label": "projets IA" }
+  },
   "cta": {
-    "projects": "Voir mes Projets",
-    "contact": "Contactez-moi",
-    "resume": "Télécharger mon CV"
-  }
+    "projects": "Voir mes projets",
+    "contact": "Me contacter",
+    "resume": "Mon CV"
+  },
+  "badge": "Ouvert aux opportunités"
 }

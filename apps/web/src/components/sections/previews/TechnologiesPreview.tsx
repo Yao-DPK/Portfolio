@@ -1,8 +1,10 @@
+// src/components/sections/previews/TechnologiesPreview.tsx
 'use client';
 
 import { useTranslation } from 'react-i18next';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Reveal } from '@/components/Reveal';
 
 interface Technology {
   id: string;
@@ -16,14 +18,14 @@ interface TechnologyCategory {
   id: string;
   icon: string;
   label: string;
-  description?: string;
 }
 
 export default function TechnologiesPreview() {
   const { t } = useTranslation('technologies');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
-  // ✅ Toutes les technologies
+  // technologies[] et categories[] inchangés — copie-les de ta version actuelle
+    // ✅ Toutes les technologies
   const technologies: Technology[] = [
     // Frontend
     { id: 'react', name: 'React', category: 'frontend', badge: 'https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB', isMain: true },
@@ -46,15 +48,13 @@ export default function TechnologiesPreview() {
 
     // DevOps & Cloud
     { id: 'docker', name: 'Docker', category: 'devops', badge: 'https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white', isMain: true },
-    { id: 'kubernetes', name: 'Kubernetes', category: 'devops', badge: 'https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=for-the-badge&logo=kubernetes&logoColor=white', isMain: true },
+    { id: 'kubernetes', name: 'Kubernetes', category: 'devops', badge: 'https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=for-the-badge&logo=kubernetes&logoColor=white' },
     { id: 'terraform', name: 'Terraform', category: 'devops', badge: 'https://img.shields.io/badge/terraform-%235835CC.svg?style=for-the-badge&logo=terraform&logoColor=white', isMain: true },
     { id: 'aws', name: 'AWS', category: 'devops', badge: 'https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white', isMain: true },
-    { id: 'gcp', name: 'GCP', category: 'devops', badge: 'https://img.shields.io/badge/Google%20Cloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white', isMain: true },
-    { id: 'azure', name: 'Azure', category: 'devops', badge: 'https://img.shields.io/badge/azure-%230072C6.svg?style=for-the-badge&logo=microsoft-azure&logoColor=white', isMain: true },
     { id: 'githubactions', name: 'GitHub Actions', category: 'devops', badge: 'https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white', isMain: true },
-    { id: 'grafana', name: 'Grafana', category: 'devops', badge: 'https://img.shields.io/badge/grafana-%23F46800.svg?style=for-the-badge&logo=grafana&logoColor=white', isMain: true },
-    { id: 'prometheus', name: 'Prometheus', category: 'devops', badge: 'https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white', isMain: true },
-    { id: 'rabbitmq', name: 'RabbitMQ', category: 'devops', badge: 'https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white', isMain: true },
+    { id: 'grafana', name: 'Grafana', category: 'devops', badge: 'https://img.shields.io/badge/grafana-%23F46800.svg?style=for-the-badge&logo=grafana&logoColor=white' },
+    { id: 'prometheus', name: 'Prometheus', category: 'devops', badge: 'https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white' },
+    { id: 'rabbitmq', name: 'RabbitMQ', category: 'devops', badge: 'https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white' },
     { id: 'linux', name: 'Linux', category: 'devops', badge: 'https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black' },
     { id: 'postman', name: 'Postman', category: 'devops', badge: 'https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white' },
     { id: 'websockets', name: 'WebSockets', category: 'devops', badge: 'https://img.shields.io/badge/WebSockets-0052CC?style=for-the-badge&logo=socket.io&logoColor=white' },
@@ -73,24 +73,19 @@ export default function TechnologiesPreview() {
     { id: 'mobile', icon: '📱', label: 'Mobile' },
   ];
 
-  // ✅ Filtrer les technologies
   const filteredTechnologies = useMemo(() => {
     if (!activeCategory) return technologies.filter((t) => t.isMain);
     return technologies.filter((t) => t.category === activeCategory);
   }, [activeCategory]);
 
-  // ✅ Compter les technologies principales
   const mainTechCount = technologies.filter((t) => t.isMain).length;
 
-  // ✅ Regrouper par catégorie pour l'affichage de la stack principale
   const mainTechByCategory = useMemo(() => {
     const grouped: Record<string, Technology[]> = {};
-    technologies
-      .filter((t) => t.isMain)
-      .forEach((t) => {
-        if (!grouped[t.category]) grouped[t.category] = [];
-        grouped[t.category].push(t);
-      });
+    technologies.filter((t) => t.isMain).forEach((t) => {
+      if (!grouped[t.category]) grouped[t.category] = [];
+      grouped[t.category].push(t);
+    });
     return grouped;
   }, []);
 
@@ -103,69 +98,61 @@ export default function TechnologiesPreview() {
 
   return (
     <section className="max-w-5xl mx-auto px-6 py-16">
-      {/* En-tête */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-10"
-      >
-        <div className="flex items-center gap-3 mb-2">
-          <div className="h-8 w-1 bg-[var(--accent)] rounded-full" />
-          <h2 className="text-3xl font-bold text-[var(--foreground)] font-mono">
-            💻 {t('title') || 'Technologies'}
-          </h2>
-          <span className="text-sm text-[var(--text-secondary)] opacity-40 font-mono">
-            ({technologies.length} tech{technologies.length > 1 ? 's' : ''})
-          </span>
+      {/* En-tête — Reveal simple, plus de motion.div redondant */}
+      <Reveal>
+        <div className="mb-10">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="h-8 w-1 bg-[var(--accent)] rounded-full" />
+            <h2 className="text-3xl font-bold text-[var(--foreground)] font-mono">
+              💻 {t('title') || 'Technologies'}
+            </h2>
+            <span className="text-sm text-[var(--text-secondary)] opacity-40 font-mono">
+              ({technologies.length} tech{technologies.length > 1 ? 's' : ''})
+            </span>
+          </div>
+          <p className="text-[var(--text-secondary)] font-mono text-sm opacity-70 max-w-2xl">
+            {activeCategory
+              ? `Technologies ${categories.find((c) => c.id === activeCategory)?.label}`
+              : 'Ma stack principale, issue de mes projets récents. Cliquez sur une catégorie pour explorer les technologies complémentaires.'}
+          </p>
         </div>
-        <p className="text-[var(--text-secondary)] font-mono text-sm opacity-70 max-w-2xl">
-          {activeCategory
-            ? `Technologies ${categories.find((c) => c.id === activeCategory)?.label}`
-            : 'Ma stack principale, issue de mes projets récents. Cliquez sur une catégorie pour explorer les technologies complémentaires.'}
-        </p>
-      </motion.div>
+      </Reveal>
 
       {/* Filtres */}
-      <motion.div
-        className="flex flex-wrap gap-2 mb-8"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.1 }}
-      >
-        <button
-          onClick={() => setActiveCategory(null)}
-          className={`px-4 py-2 text-sm font-mono rounded-lg border transition-all duration-200 ${
-            activeCategory === null
-              ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-lg shadow-[var(--accent)]/20'
-              : 'bg-transparent text-[var(--text-secondary)] border-[var(--card-border)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5'
-          }`}
-        >
-          🔥 Stack Principale
-        </button>
-        {categories.map((cat) => (
+      <Reveal delay={0.1}>
+        <div className="flex flex-wrap gap-2 mb-8">
           <button
-            key={cat.id}
-            onClick={() => setActiveCategory(cat.id === activeCategory ? null : cat.id)}
-            className={`px-4 py-2 text-sm font-mono rounded-lg border transition-all duration-200 flex items-center gap-2 ${
-              activeCategory === cat.id
+            onClick={() => setActiveCategory(null)}
+            className={`px-4 py-2 text-sm font-mono rounded-lg border transition-all duration-200 ${
+              activeCategory === null
                 ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-lg shadow-[var(--accent)]/20'
                 : 'bg-transparent text-[var(--text-secondary)] border-[var(--card-border)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5'
             }`}
           >
-            <span>{cat.icon}</span>
-            {cat.label}
+            🔥 Stack Principale
           </button>
-        ))}
-      </motion.div>
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => setActiveCategory(cat.id === activeCategory ? null : cat.id)}
+              className={`px-4 py-2 text-sm font-mono rounded-lg border transition-all duration-200 flex items-center gap-2 ${
+                activeCategory === cat.id
+                  ? 'bg-[var(--accent)] text-white border-[var(--accent)] shadow-lg shadow-[var(--accent)]/20'
+                  : 'bg-transparent text-[var(--text-secondary)] border-[var(--card-border)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5'
+              }`}
+            >
+              <span>{cat.icon}</span>
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </Reveal>
 
       {/* Compteur */}
       <div className="text-sm text-[var(--text-secondary)] font-mono opacity-60 mb-4 flex items-center justify-between">
         <span>
           {filteredTechnologies.length} technologie{filteredTechnologies.length > 1 ? 's' : ''}
-          {activeCategory && (
-            <span className="opacity-40"> · {categories.find(c => c.id === activeCategory)?.label}</span>
-          )}
+          {activeCategory && <span className="opacity-40"> · {categories.find(c => c.id === activeCategory)?.label}</span>}
           {!activeCategory && <span className="opacity-40"> · Stack Principale</span>}
         </span>
         <span className="text-xs opacity-40">
@@ -173,7 +160,7 @@ export default function TechnologiesPreview() {
         </span>
       </div>
 
-      {/* Contenu */}
+      {/* Grille — AnimatePresence inchangé (interaction-based, pas touché par Reveal) */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeCategory || 'main'}
@@ -183,7 +170,6 @@ export default function TechnologiesPreview() {
           transition={{ duration: 0.3 }}
         >
           {!activeCategory ? (
-            // ✅ Stack Principale – Affichage par catégorie
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {Object.entries(mainTechByCategory).map(([category, techs]) => (
                 <div key={category} className="bg-[var(--card-bg)]/30 rounded-xl p-5 border border-[var(--card-border)]">
@@ -193,15 +179,8 @@ export default function TechnologiesPreview() {
                   <div className="flex flex-wrap gap-2">
                     {techs.map((tech) => (
                       <div key={tech.id} className="relative">
-                        <img
-                          src={tech.badge}
-                          alt={tech.name}
-                          className="h-7 md:h-8 transition-all duration-200 hover:scale-105 hover:brightness-110"
-                          loading="lazy"
-                        />
-                        <span className="absolute -top-1 -right-1 text-[8px] font-mono bg-[var(--accent)] text-white px-1 rounded-full">
-                          ★
-                        </span>
+                        <img src={tech.badge} alt={tech.name} className="h-7 md:h-8 transition-all duration-200 hover:scale-105 hover:brightness-110" loading="lazy" />
+                        <span className="absolute -top-1 -right-1 text-[8px] font-mono bg-[var(--accent)] text-white px-1 rounded-full">★</span>
                       </div>
                     ))}
                   </div>
@@ -209,7 +188,6 @@ export default function TechnologiesPreview() {
               ))}
             </div>
           ) : (
-            // ✅ Autres catégories – Affichage en ligne
             <div className="flex flex-wrap gap-3 p-5 bg-[var(--card-bg)]/30 rounded-xl border border-[var(--card-border)] min-h-[80px]">
               {filteredTechnologies.length > 0 ? (
                 filteredTechnologies.map((tech) => (
@@ -223,9 +201,7 @@ export default function TechnologiesPreview() {
                       loading="lazy"
                     />
                     {tech.isMain && (
-                      <span className="absolute -top-1 -right-1 text-[8px] font-mono bg-[var(--accent)] text-white px-1 rounded-full">
-                        ★
-                      </span>
+                      <span className="absolute -top-1 -right-1 text-[8px] font-mono bg-[var(--accent)] text-white px-1 rounded-full">★</span>
                     )}
                   </div>
                 ))
@@ -240,19 +216,16 @@ export default function TechnologiesPreview() {
       </AnimatePresence>
 
       {/* Pied de section */}
-      <motion.div
-        className="mt-6 pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)] font-mono opacity-40"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-      >
-        <span>
-          {technologies.length} technologies au total
-          {mainTechCount > 0 && ` · ${mainTechCount} principales`}
-          {activeCategory && ` · ${categories.find(c => c.id === activeCategory)?.label}`}
-        </span>
-        <span>Mis à jour en {new Date().getFullYear()}</span>
-      </motion.div>
+      <Reveal>
+        <div className="mt-6 pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--text-secondary)] font-mono opacity-40">
+          <span>
+            {technologies.length} technologies au total
+            {mainTechCount > 0 && ` · ${mainTechCount} principales`}
+            {activeCategory && ` · ${categories.find(c => c.id === activeCategory)?.label}`}
+          </span>
+          <span>Mis à jour en {new Date().getFullYear()}</span>
+        </div>
+      </Reveal>
     </section>
   );
 }

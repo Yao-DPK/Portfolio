@@ -84,3 +84,66 @@ a {
 .no-transition * {
   transition: none !important;
 }
+
+/* Grain subtil sur tout le site */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark body::before {
+  opacity: 0.04;  /* un peu plus visible en dark */
+}
+
+/* ============================================
+   View Transitions
+   ============================================ */
+
+/* Transition par défaut : cross-fade rapide */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Le morph entre la carte et le hero (name partagé) */
+::view-transition-group(project-*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Empêche le "saut" de layout pendant le morph */
+::view-transition-old(project-*),
+::view-transition-new(project-*) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+/* Quand on navigue vers un détail : la liste s'estompe */
+:active-view-transition-type(to-project-detail)::view-transition-old(root) {
+  animation: fade-out 0.25s ease forwards;
+}
+
+/* Quand on revient : le détail s'estompe */
+:active-view-transition-type(to-project-list)::view-transition-old(root) {
+  animation: fade-out 0.25s ease forwards;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+/* Accessibilité : respecte prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-group(project-*) {
+    animation-duration: 0.01s !important;
+  }
+}

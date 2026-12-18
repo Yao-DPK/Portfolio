@@ -15,9 +15,7 @@ import EducationPreview from '@/components/sections/previews/EducationPreview';
 export default function Home() {
   return (
     <div className="relative min-h-screen transition-colors duration-300">
-  
       <main>
-        
         
         <HeroPreview />
         
