@@ -5,7 +5,7 @@
   "metrics": {
     "members": { "value": 200, "suffix": "", "label": "active members" },
     "clients": { "value": 100, "suffix": "+", "label": "paying clients" },
-    "projects": { "value": 3, "suffix": "", "label": "AI projects" }
+    "projects": { "value": 3, "suffix": "", "label": "shipped projects" }
   },
   "cta": {
     "projects": "See my work",
